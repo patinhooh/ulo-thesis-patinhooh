@@ -3,7 +3,7 @@ name: Compile LaTeX Document
 on:
   push:
     branches:
-      - changes
+      - master
     paths:
       - ".github/workflows/compile-latex-document.yml"
       - "Containerfile"

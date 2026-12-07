@@ -93,4 +93,4 @@ All notable differences accumulated across this fork and its upstream forks, rel
 
 - Removed the inherited `.github/FUNDING.yml` sponsorship configuration.
 - Maintained as a fork of [mfrade/ULO-thesis](https://github.com/mfrade/ULO-thesis), which builds upon the original [IPLeiria Thesis](https://github.com/joseareia/ipleiria-thesis) template.
-- Fork-specific changes and development tooling are maintained at [patinhooh/ULO-Thesis](https://github.com/patinhooh/ULO-Thesis).
+- Fork-specific changes and development tooling are maintained at [patinhooh/ulo-thesis-patinhooh](https://github.com/patinhooh/ulo-thesis-patinhooh).

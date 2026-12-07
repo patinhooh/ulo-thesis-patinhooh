@@ -3,19 +3,19 @@
 </p>
 
 <p align="center">
-    <a href="https://github.com/patinhooh/ULO-Thesis/issues/new?labels=bug">Report a Bug</a>
+    <a href="https://github.com/patinhooh/ulo-thesis-patinhooh/issues/new?labels=bug">Report a Bug</a>
     ·
-    <a href="https://github.com/patinhooh/ULO-Thesis/issues/new?labels=enhancement">Request a Feature</a>
+    <a href="https://github.com/patinhooh/ulo-thesis-patinhooh/issues/new?labels=enhancement">Request a Feature</a>
     ·
-    <a href="https://github.com/patinhooh/ULO-Thesis/issues/new?labels=question">Ask a Question</a>
+    <a href="https://github.com/patinhooh/ulo-thesis-patinhooh/issues/new?labels=question">Ask a Question</a>
 </p>
 
 <p align="center">
     <a href="https://www.latex-project.org"><img src="https://img.shields.io/badge/Made%20with-LaTeX-red.svg?style=flat-square" alt="Made with LaTeX"></a>
     <a href="https://www.latex-project.org/lppl/lppl-1-3c"><img src="https://img.shields.io/badge/License-LPPL%20v1.3c-yellow.svg?style=flat-square" alt="LPPL 1.3c License"></a>
-    <a href="https://github.com/patinhooh/ULO-Thesis/releases"><img src="https://img.shields.io/github/v/tag/patinhooh/ULO-Thesis?style=flat-square&label=Release&color=8892BF" alt="Latest release"></a>
-    <a href="https://github.com/patinhooh/ULO-Thesis/graphs/commit-activity"><img src="https://img.shields.io/badge/Maintained-Yes-brightgreen.svg?style=flat-square" alt="Maintained"></a>
-    <a href="https://github.com/patinhooh/ULO-Thesis/actions/workflows/build-latex.yml"><img src="https://github.com/patinhooh/ULO-Thesis/actions/workflows/build-latex.yml/badge.svg?branch=changes" alt="Build status"></a>
+    <a href="https://github.com/patinhooh/ulo-thesis-patinhooh/releases"><img src="https://img.shields.io/github/v/tag/patinhooh/ulo-thesis-patinhooh?style=flat-square&label=Release&color=8892BF" alt="Latest release"></a>
+    <a href="https://github.com/patinhooh/ulo-thesis-patinhooh/graphs/commit-activity"><img src="https://img.shields.io/badge/Maintained-Yes-brightgreen.svg?style=flat-square" alt="Maintained"></a>
+    <a href="https://github.com/patinhooh/ulo-thesis-patinhooh/actions/workflows/compile-latex-document.yml"><img src="https://github.com/patinhooh/ulo-thesis-patinhooh/actions/workflows/compile-latex-document.yml/badge.svg?branch=master" alt="Build status"></a>
 </p>
 
 <br/>
@@ -30,7 +30,7 @@ This project builds upon the work of the following projects:
 
 - **Original template:** [IPLeiria Thesis](https://github.com/joseareia/ipleiria-thesis), originally created by [José Areia](https://github.com/joseareia).
 - **Intermediate fork:** [ULO Thesis by M. Frade](https://github.com/mfrade/ULO-thesis), adapted for the University of Leiria and Oeste.
-- **This fork:** [ULO Thesis by patinhooh](https://github.com/patinhooh/ULO-Thesis), maintained independently with additional template, tooling, and workflow changes.
+- **This fork:** [ULO Thesis by patinhooh](https://github.com/patinhooh/ulo-thesis-patinhooh), maintained independently with additional template, tooling, and workflow changes.
 
 Credit for the original template design and engineering belongs to the original authors. This fork retains that lineage while maintaining its own changes and development workflow. For details about modifications, see [CHANGELOG.md](CHANGELOG.md).
 
@@ -48,7 +48,7 @@ This option controls the language of fixed template text, including front-page l
 
 ## Getting Help and Reporting Issues
 
-If you encounter a bug, have a question, or want to suggest an improvement specific to this fork, please use the [issue tracker for this repository](https://github.com/patinhooh/ULO-Thesis/issues).
+If you encounter a bug, have a question, or want to suggest an improvement specific to this fork, please use the [issue tracker for this repository](https://github.com/patinhooh/ulo-thesis-patinhooh/issues).
 
 Please include relevant details when reporting a problem, such as your operating system, build environment, LaTeX engine, and the error message or log excerpt.
 
@@ -56,7 +56,7 @@ For issues that also occur in the original template without changes introduced b
 
 ## Contributing
 
-Contributions are welcome. To report a problem or propose a feature, [open an issue](https://github.com/patinhooh/ULO-Thesis/issues). Changes can be submitted through a [pull request](https://github.com/patinhooh/ULO-Thesis/pulls).
+Contributions are welcome. To report a problem or propose a feature, [open an issue](https://github.com/patinhooh/ulo-thesis-patinhooh/issues). Changes can be submitted through a [pull request](https://github.com/patinhooh/ulo-thesis-patinhooh/pulls).
 
 Please note that this fork is maintained independently, so changes should target this repository rather than the upstream projects.
 
