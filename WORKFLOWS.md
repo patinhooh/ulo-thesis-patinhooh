@@ -1,39 +1,52 @@
 # Development Workflows
 
-This fork of ULO Thesis supports three additional development workflows: local development on Linux with `mise`, development in a VS Code Dev Container, and running the project container directly from a terminal.
+This fork of ULO Thesis supports three development workflows: local Linux development with `mise`, VS Code Dev Containers, and running the development container directly from a terminal.
 
 ## Choosing a Workflow
 
-| Workflow | Best for | Requirements |
-|---|---|---|
-| Local Linux with `mise` | Users who prefer a native development environment | Linux and `mise` |
-| VS Code Dev Container | Users who want a preconfigured editor and isolated toolchain | VS Code, Dev Containers extension, and Docker or Podman |
-| Container from the terminal | Users who want an isolated build environment without relying on VS Code | Docker or Podman |
+| Workflow                    | Best for                                    | Requirements                                        |
+| --------------------------- | ------------------------------------------- | --------------------------------------------------- |
+| Local Linux with `mise`     | Native development                          | Linux and `mise`                                    |
+| VS Code Dev Container       | Preconfigured editor and isolated toolchain | VS Code, Dev Containers extension, Docker or Podman |
+| Container from the terminal | Isolated builds without VS Code             | Docker or Podman and `mise`                         |
 
-The **VS Code Dev Container** is a convenient default for new contributors who already use VS Code. Local development is suitable for users who prefer working directly on their host, while the terminal-container workflow is useful for scripting and editor-independent builds.
+The VS Code Dev Container is a convenient default for users who already use VS Code. All workflows share consistent task names through `mise`.
 
-These workflows are alternatives; you do not need to configure all three. The project aims to keep their common build and maintenance commands consistent through `mise.toml`.
-The container workflows require less than 2 GB of disk space for the container image, considerably less than a full local LaTeX installation.
+Container images require less than 2 GB of disk space, considerably less than a full local LaTeX installation.
 
 ## 1. Local Development on Linux with `mise`
 
-This workflow builds the thesis directly on a Linux machine using the tools configured by the project.
-This workflow uses the same project tools as the container-based setup, but runs them directly on the host.
+This workflow builds the thesis directly on the host using TinyTeX.
 
 ### Setup
 
-Install [`mise`](https://mise.jdx.dev/) if it is not already available, then clone the repository:
+Install [`mise`](https://mise.jdx.dev/), clone the repository, and enter its directory:
 
 ```sh
 git clone https://github.com/patinhooh/ULO-thesis.git
 cd ULO-thesis
 ```
 
-Run the project's setup task and build the thesis:
+Create your local configuration:
 
 ```sh
-mise install   # Install tools
-mise run setup # Install dependencies
+cp .miserc.toml .miserc.local.toml
+```
+
+Set the environment in `.miserc.local.toml`:
+
+```toml
+env = ['native']
+```
+
+Install tools and dependencies, then build:
+
+```sh
+mise install
+mise run setup
+```
+
+```sh
 mise run build
 ```
 
@@ -44,88 +57,83 @@ mise run build
 mise run clean
 mise run rebuild
 mise run watch
-mise run format
 ```
 
-The available tasks and their exact behavior are defined in `mise.toml`. Inspect that file or run `mise tasks` to see the current task definitions.
-
-The main document is `ULOMain.tex`. The build task produces the thesis PDF.
+The task definitions are available in `mise.native.toml`. The main document is `ULOMain.tex`.
 
 ## 2. VS Code with a Dev Container
 
-This workflow uses the development environment configured in the repository. It provides an isolated toolchain and the recommended VS Code extensions.
-
-> [!note]
-> You can also use VS Code with a local development environment, without Dev Containers. We include this workflow to showcase the Dev Containers feature and provide an alternative for those who prefer an isolated environment.
+This workflow provides an isolated development environment with the recommended VS Code extensions.
 
 ### Requirements
 
 - [Visual Studio Code](https://code.visualstudio.com/)
-- The VS Code **Dev Containers** extension
-- Docker or Podman configured for use with Dev Containers
+- Dev Containers extension
+- Docker or Podman
 
 ### Setup
 
-1. Clone the repository and open its directory in VS Code.
-2. Open the Command Palette and run **Dev Containers: Reopen in Container**.
-3. Wait for the development container to build and initialize.
+Install Docker or Podman and the required VS Code extensions. Then clone the repository and enter its directory:
+
+```sh
+git clone https://github.com/patinhooh/ULO-thesis.git
+cd ULO-thesis
+```
+
+Create your local configuration:
+
+```sh
+cp .miserc.toml .miserc.local.toml
+```
+
+Set the container environment in `.miserc.local.toml`:
+
+```toml
+env = ['docker'] # Or ['podman']
+```
+
+Open the repository in VS Code and run **Dev Containers: Reopen in Container** from the Command Palette. Wait for the container to initialize.
 
 ### Building the thesis
 
-The workspace configures the LaTeX Workshop extension to use the `mise build` recipe, which runs `mise run build`. Automatic building is enabled on save, so you can edit the thesis and let the extension compile it.
+LaTeX Workshop is configured to use `mise run build`. Automatic building is enabled on save.
 
-To build manually, use LaTeX Workshop's **Build LaTeX project** command from the Command Palette or its TeX toolbar controls.
+You can also build manually using LaTeX Workshop's **Build LaTeX project** command.
 
 ## 3. Running a Container from the Terminal
 
-This workflow uses the repository's `Containerfile` to build and run the development environment. The container tasks defined in `mise.toml` provide shortcuts for building the image and running common development tasks, such as building, formatting, and cleaning, inside the container.
+This workflow uses the repository's `Containerfile` and the Docker or Podman tasks defined in the corresponding mise configuration.
+
+### Setup
+
+Create your local configuration if you have not already:
+
+```sh
+cp .miserc.toml .miserc.local.toml
+```
+
+Select the container engine in `.miserc.local.toml`:
+
+```toml
+env = ['docker'] # Or ['podman']
+```
 
 ### Build the container image
 
-From the repository root, run the appropriate task for your container engine.
-
-**Docker:**
-
 ```sh
-mise run docker:build-image
-```
-
-**Podman:**
-
-```sh
-mise run pod:build-image
+mise run build-image
 ```
 
 ### Build the thesis
 
-Once the image has been built, compile the thesis using:
-
-**Docker:**
-
 ```sh
-mise run docker:build
+mise run build
 ```
 
-**Podman:**
+The repository is mounted into the container, so generated files remain available on the host.
 
-```sh
-mise run pod:build
-```
-
-The repository is mounted into the container, so generated files remain available in your working directory after the container exits.
-
-### Other container tasks
-
-The following tasks are also available:
-
-| Task | Docker | Podman |
-|---|---|---|
-| Open an interactive shell | `mise run docker:shell` | `mise run pod:shell` |
-| Format LaTeX sources | `mise run docker:format` | `mise run pod:format` |
-| Clean build artifacts | `mise run docker:clean` | `mise run pod:clean` |
-
-These tasks use the container image built in the previous step. If you modify the `Containerfile` or need to refresh the image, run the corresponding image-build task again.
+If you modify the `Containerfile`, rebuild the image using `mise run build-image`.
 
 > [!note]
-> The Podman tasks configure user-namespace handling and volume labeling for the mounted project directory. These options help ensure that files created inside the container remain accessible from the host.
+> Podman tasks use `--userns=keep-id` and the `:Z` volume option to handle user permissions and SELinux labeling.
 

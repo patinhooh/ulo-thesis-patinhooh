@@ -21,10 +21,13 @@ RUN apt-get update \
         xz-utils \
     && rm -rf /var/lib/apt/lists/*
 
-# Use a regular user so generated files are not owned by root.
-RUN useradd --create-home --uid 1000 --shell /bin/bash latex \
+ARG UID=1000
+ARG GID=1000
+
+RUN groupadd --gid "$GID" latex \
+    && useradd --create-home --uid "$UID" --gid "$GID" --shell /bin/bash latex \
     && mkdir -p /work \
-    && chown latex:latex /work /home/latex
+    && chown -R latex:latex /work /home/latex
 
 USER latex
 WORKDIR /work
@@ -32,10 +35,12 @@ WORKDIR /work
 RUN curl -fsSL https://mise.run | sh \
     && echo 'eval "$(mise activate bash)"' >> "$HOME/.bashrc"
 
-COPY mise.toml ./
-RUN mise trust mise.toml \
-    && mise install \
-    && mise run setup
+# Copy the native Mise configuration to /work.
+# It will be hidden by the project mount at runtime.
+COPY --chown=latex:latex mise.native.toml ./
+ENV MISE_ENV=native
 
-CMD ["bash", "-i"]
+RUN mise trust mise.native.toml \
+    && mise install  \
+    && mise run setup
 

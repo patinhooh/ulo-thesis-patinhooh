@@ -317,3 +317,6 @@ ipleiria-thesis-overleaf-*.zip
 
 ### macOS
 .DS_Store
+
+### config
+.miserc.local.toml

@@ -1,0 +1,31 @@
+#
+# Project Tasks Podman
+
+[tasks."build-image"]
+description = "Build the container image with Podman"
+run = "podman build -t ulo-thesis:latest -f Containerfile ."
+
+[tasks."shell"]
+description = "Open an interactive shell in container using Podman"
+run = 'podman run --rm -it --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest bash -i'
+
+[tasks."build"]
+description = "Build the thesis PDF using Podman"
+run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run build'
+
+[tasks."clean"]
+description = "Clean LaTeX build artifacts using Podman"
+run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run clean'
+
+[tasks."rebuild"]
+description = "Clean and rebuild using Podman"
+run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run rebuild'
+
+[tasks."watch"]
+description = "Watch and rebuild using Podman"
+run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run watch'
+
+[tasks."check"]
+description = "Check all LaTeX source files using Podman"
+run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run check'
+

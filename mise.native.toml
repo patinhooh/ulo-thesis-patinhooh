@@ -27,7 +27,7 @@ description = "Watch and rebuild"
 run = "latexmk -pvc"
 
 [tasks.format]
-alias="fmt"
+alias = "fmt"
 description = "Format all LaTeX source files"
 run = """
 shopt -s globstar nullglob
@@ -39,57 +39,11 @@ fi
 """
 
 [tasks.check]
-alias="chk"
+alias = "chk"
 description = "Check all LaTeX source files"
 run = """
 chktex -v0 ULOMain.tex
 """
-
-#
-# Containers
-
-# Docker
-[tasks."docker:build-image"]
-description = "Build the thesis container image with Docker"
-run = "docker build -t ulo-thesis:latest -f Containerfile ."
-
-[tasks."docker:shell"]
-description = "Open an interactive thesis container using Docker"
-run = 'docker run --rm -it -v "$PWD:/work" -w /work ulo-thesis:latest bash -i'
-
-[tasks."docker:build"]
-description = "Build the thesis PDF using Docker"
-run = 'docker run --rm -v "$PWD:/work" -w /work ulo-thesis:latest mise run build'
-
-[tasks."docker:format"]
-description = "Format LaTeX sources using Docker"
-run = 'docker run --rm -v "$PWD:/work" -w /work ulo-thesis:latest mise run format'
-
-[tasks."docker:clean"]
-description = "Clean LaTeX build artifacts using Docker"
-run = 'docker run --rm -v "$PWD:/work" -w /work ulo-thesis:latest mise run clean'
-
-
-# Podman
-[tasks."pod:build-image"]
-description = "Build the thesis container image with Podman"
-run = "podman build -t ulo-thesis:latest -f Containerfile ."
-
-[tasks."pod:shell"]
-description = "Open an interactive thesis container using Podman"
-run = 'podman run --rm -it --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest bash -i'
-
-[tasks."pod:build"]
-description = "Build the thesis PDF using Podman"
-run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run build'
-
-[tasks."pod:format"]
-description = "Format LaTeX sources using Podman"
-run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run format'
-
-[tasks."pod:clean"]
-description = "Clean LaTeX build artifacts using Podman"
-run = 'podman run --rm --userns=keep-id -v "$PWD:/work:Z" -w /work localhost/ulo-thesis:latest mise run clean'
 
 #
 # Setup
